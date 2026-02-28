@@ -161,7 +161,7 @@ export type TaskGroupByArgs<
 export type TaskGroupByOutputType = {
   id: string
   title: string
-  description: string | null
+  description: string
   status: $Enums.TaskStatus
   userId: string
   createdAt: Date
@@ -189,7 +189,7 @@ export type TaskWhereInput = {
   NOT?: Prisma.TaskWhereInput | Prisma.TaskWhereInput[]
   id?: Prisma.StringFilter<'Task'> | string
   title?: Prisma.StringFilter<'Task'> | string
-  description?: Prisma.StringNullableFilter<'Task'> | string | null
+  description?: Prisma.StringFilter<'Task'> | string
   status?: Prisma.EnumTaskStatusFilter<'Task'> | $Enums.TaskStatus
   userId?: Prisma.StringFilter<'Task'> | string
   createdAt?: Prisma.DateTimeFilter<'Task'> | Date | string
@@ -200,7 +200,7 @@ export type TaskWhereInput = {
 export type TaskOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  description?: Prisma.SortOrderInput | Prisma.SortOrder
+  description?: Prisma.SortOrder
   status?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -215,7 +215,7 @@ export type TaskWhereUniqueInput = Prisma.AtLeast<
     OR?: Prisma.TaskWhereInput[]
     NOT?: Prisma.TaskWhereInput | Prisma.TaskWhereInput[]
     title?: Prisma.StringFilter<'Task'> | string
-    description?: Prisma.StringNullableFilter<'Task'> | string | null
+    description?: Prisma.StringFilter<'Task'> | string
     status?: Prisma.EnumTaskStatusFilter<'Task'> | $Enums.TaskStatus
     userId?: Prisma.StringFilter<'Task'> | string
     createdAt?: Prisma.DateTimeFilter<'Task'> | Date | string
@@ -228,7 +228,7 @@ export type TaskWhereUniqueInput = Prisma.AtLeast<
 export type TaskOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
-  description?: Prisma.SortOrderInput | Prisma.SortOrder
+  description?: Prisma.SortOrder
   status?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -244,7 +244,7 @@ export type TaskScalarWhereWithAggregatesInput = {
   NOT?: Prisma.TaskScalarWhereWithAggregatesInput | Prisma.TaskScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<'Task'> | string
   title?: Prisma.StringWithAggregatesFilter<'Task'> | string
-  description?: Prisma.StringNullableWithAggregatesFilter<'Task'> | string | null
+  description?: Prisma.StringWithAggregatesFilter<'Task'> | string
   status?: Prisma.EnumTaskStatusWithAggregatesFilter<'Task'> | $Enums.TaskStatus
   userId?: Prisma.StringWithAggregatesFilter<'Task'> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<'Task'> | Date | string
@@ -254,7 +254,7 @@ export type TaskScalarWhereWithAggregatesInput = {
 export type TaskCreateInput = {
   id?: string
   title: string
-  description?: string | null
+  description?: string
   status?: $Enums.TaskStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -264,7 +264,7 @@ export type TaskCreateInput = {
 export type TaskUncheckedCreateInput = {
   id?: string
   title: string
-  description?: string | null
+  description?: string
   status?: $Enums.TaskStatus
   userId: string
   createdAt?: Date | string
@@ -274,7 +274,7 @@ export type TaskUncheckedCreateInput = {
 export type TaskUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -284,7 +284,7 @@ export type TaskUpdateInput = {
 export type TaskUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -294,7 +294,7 @@ export type TaskUncheckedUpdateInput = {
 export type TaskCreateManyInput = {
   id?: string
   title: string
-  description?: string | null
+  description?: string
   status?: $Enums.TaskStatus
   userId: string
   createdAt?: Date | string
@@ -304,7 +304,7 @@ export type TaskCreateManyInput = {
 export type TaskUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -313,7 +313,7 @@ export type TaskUpdateManyMutationInput = {
 export type TaskUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -414,10 +414,6 @@ export type TaskUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.TaskScalarWhereInput | Prisma.TaskScalarWhereInput[]
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type EnumTaskStatusFieldUpdateOperationsInput = {
   set?: $Enums.TaskStatus
 }
@@ -425,7 +421,7 @@ export type EnumTaskStatusFieldUpdateOperationsInput = {
 export type TaskCreateWithoutUserInput = {
   id?: string
   title: string
-  description?: string | null
+  description?: string
   status?: $Enums.TaskStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -434,7 +430,7 @@ export type TaskCreateWithoutUserInput = {
 export type TaskUncheckedCreateWithoutUserInput = {
   id?: string
   title: string
-  description?: string | null
+  description?: string
   status?: $Enums.TaskStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -472,7 +468,7 @@ export type TaskScalarWhereInput = {
   NOT?: Prisma.TaskScalarWhereInput | Prisma.TaskScalarWhereInput[]
   id?: Prisma.StringFilter<'Task'> | string
   title?: Prisma.StringFilter<'Task'> | string
-  description?: Prisma.StringNullableFilter<'Task'> | string | null
+  description?: Prisma.StringFilter<'Task'> | string
   status?: Prisma.EnumTaskStatusFilter<'Task'> | $Enums.TaskStatus
   userId?: Prisma.StringFilter<'Task'> | string
   createdAt?: Prisma.DateTimeFilter<'Task'> | Date | string
@@ -482,7 +478,7 @@ export type TaskScalarWhereInput = {
 export type TaskCreateManyUserInput = {
   id?: string
   title: string
-  description?: string | null
+  description?: string
   status?: $Enums.TaskStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -491,7 +487,7 @@ export type TaskCreateManyUserInput = {
 export type TaskUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -500,7 +496,7 @@ export type TaskUpdateWithoutUserInput = {
 export type TaskUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -509,7 +505,7 @@ export type TaskUncheckedUpdateWithoutUserInput = {
 export type TaskUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -602,7 +598,7 @@ export type $TaskPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
       {
         id: string
         title: string
-        description: string | null
+        description: string
         status: $Enums.TaskStatus
         userId: string
         createdAt: Date
