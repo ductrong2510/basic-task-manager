@@ -43,12 +43,23 @@ const LoginResSchema = z.object({
   refreshToken: z.string(),
 })
 
+export const RefreshTokenReqSchema = z
+  .object({
+    refreshToken: z.string(),
+  })
+  .strict()
+
+export const LogoutReqSchema = RefreshTokenReqSchema
+
 export type UserType = z.infer<typeof UserSchema>
 export type RefreshTokenType = z.infer<typeof RefreshTokenSchema>
 export type RegisterReqType = z.infer<typeof RegisterReqSchema>
 export type LoginReqType = z.infer<typeof LoginReqSchema>
+export type RefreshTokenReqType = z.infer<typeof RefreshTokenReqSchema>
 
 export class RegisterReqDto extends createZodDto(RegisterReqSchema) {}
 export class LoginReqDto extends createZodDto(LoginReqSchema) {}
 export class RegisterResDto extends createZodDto(RegisterResSchema) {}
 export class LoginResDto extends createZodDto(LoginResSchema) {}
+export class RefreshTokenReqDto extends createZodDto(RefreshTokenReqSchema) {}
+export class LogoutReqDto extends createZodDto(LogoutReqSchema) {}

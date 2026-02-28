@@ -27,4 +27,20 @@ export class AuthRepo {
       data,
     })
   }
+
+  findRefreshToken(token: string): Promise<RefreshTokenType | null> {
+    return this.prismaService.refreshToken.findUnique({
+      where: {
+        token,
+      },
+    })
+  }
+
+  deleteRefreshToken(token: string) {
+    return this.prismaService.refreshToken.deleteMany({
+      where: {
+        token,
+      },
+    })
+  }
 }

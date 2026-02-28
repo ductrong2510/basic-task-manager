@@ -1,6 +1,13 @@
 import { Body, Controller, Post, UsePipes } from '@nestjs/common'
 import { AuthService } from './auth.service'
-import { LoginReqDto, LoginResDto, RegisterReqDto, RegisterResDto } from './auth.schema'
+import {
+  LoginReqDto,
+  LoginResDto,
+  LogoutReqDto,
+  RefreshTokenReqDto,
+  RegisterReqDto,
+  RegisterResDto,
+} from './auth.schema'
 import { Public } from 'src/common/decorators/public.decorator'
 import { ZodSerializerDto } from 'nestjs-zod'
 
@@ -20,5 +27,17 @@ export class AuthController {
   @ZodSerializerDto(LoginResDto)
   login(@Body() body: LoginReqDto) {
     return this.authService.login(body)
+  }
+
+  @Post('refresh-token')
+  @Public()
+  refreshToken(@Body() body: RefreshTokenReqDto) {
+    return this.authService.refreshToken(body.refreshToken)
+  }
+
+  @Post('logout')
+  @Public()
+  logout(@Body() body: LogoutReqDto) {
+    return this.authService.logout(body.refreshToken)
   }
 }

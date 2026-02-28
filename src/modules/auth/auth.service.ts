@@ -1,4 +1,4 @@
-import { ConflictException, Injectable, UnprocessableEntityException } from '@nestjs/common'
+import { ConflictException, Injectable, UnauthorizedException, UnprocessableEntityException } from '@nestjs/common'
 import { AuthRepo } from './auth.repo'
 import { LoginReqType, RegisterReqType } from './auth.schema'
 import { HashingService } from 'src/shared/services/hashing.service'
@@ -6,6 +6,7 @@ import { isUniqueConstraintPrismaError } from 'src/common/helpers'
 import { TokenService } from 'src/shared/services/token.service'
 import ms, { StringValue } from 'ms'
 import envConfig from 'src/config/envConfig'
+import { JsonWebTokenError } from '@nestjs/jwt'
 
 @Injectable()
 export class AuthService {
@@ -59,5 +60,30 @@ export class AuthService {
     }
     const tokens = await this.generateTokens(user.id)
     return tokens
+  }
+
+  async refreshToken(token: string) {
+    try {
+      await this.tokenService.validateRefreshToken(token)
+      const refreshTokenInDb = await this.authRepo.findRefreshToken(token)
+      if (!refreshTokenInDb) {
+        throw new UnauthorizedException('Refresh token không hợp lệ.')
+      }
+      const userId = refreshTokenInDb.userId
+      const tokens = await this.generateTokens(userId)
+      return tokens
+    } catch (error) {
+      if (error instanceof JsonWebTokenError) {
+        throw new UnauthorizedException('Refresh token không hợp lệ')
+      }
+      throw error
+    }
+  }
+
+  async logout(refreshToken: string) {
+    await this.authRepo.deleteRefreshToken(refreshToken)
+    return {
+      message: 'Đăng xuất thành công',
+    }
   }
 }
