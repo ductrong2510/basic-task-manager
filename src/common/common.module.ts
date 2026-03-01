@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common'
 import { AccessTokenGuard } from './guards/access-token.guard'
 import { AuthenticationGuard } from './guards/authentication.guard'
-import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core'
+import { APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core'
 import CustomZodValidationPipe from './pipes/custom-zod-validation.pipe'
 import { ZodSerializerInterceptor } from 'nestjs-zod'
-import { HttpExceptionFilter } from './filters/http-exeption.filter'
+import { TransformInterceptor } from './interceptors/transform.interceptor'
 
 @Module({
   providers: [
@@ -20,11 +20,11 @@ import { HttpExceptionFilter } from './filters/http-exeption.filter'
     },
     {
       provide: APP_INTERCEPTOR,
-      useClass: ZodSerializerInterceptor,
+      useClass: TransformInterceptor,
     },
     {
-      provide: APP_FILTER,
-      useClass: HttpExceptionFilter,
+      provide: APP_INTERCEPTOR,
+      useClass: ZodSerializerInterceptor,
     },
   ],
 })

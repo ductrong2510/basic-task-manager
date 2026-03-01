@@ -1,4 +1,4 @@
-import { Body, Controller, Post, UsePipes } from '@nestjs/common'
+import { Body, Controller, Post } from '@nestjs/common'
 import { AuthService } from './auth.service'
 import {
   LoginReqDto,
@@ -9,6 +9,7 @@ import {
   RegisterResDto,
 } from './auth.schema'
 import { Public } from 'src/common/decorators/public.decorator'
+import { ResponseMessage } from 'src/common/decorators/response-message.decorator'
 import { ZodSerializerDto } from 'nestjs-zod'
 
 @Controller('auth')
@@ -17,6 +18,7 @@ export class AuthController {
 
   @Post('register')
   @Public()
+  @ResponseMessage('Đăng ký tài khoản thành công')
   @ZodSerializerDto(RegisterResDto)
   register(@Body() body: RegisterReqDto) {
     return this.authService.register(body)
@@ -24,6 +26,7 @@ export class AuthController {
 
   @Post('login')
   @Public()
+  @ResponseMessage('Đăng nhập thành công')
   @ZodSerializerDto(LoginResDto)
   login(@Body() body: LoginReqDto) {
     return this.authService.login(body)
@@ -31,13 +34,15 @@ export class AuthController {
 
   @Post('refresh-token')
   @Public()
+  @ResponseMessage('Refresh token thành công')
   refreshToken(@Body() body: RefreshTokenReqDto) {
     return this.authService.refreshToken(body.refreshToken)
   }
 
   @Post('logout')
   @Public()
-  logout(@Body() body: LogoutReqDto) {
-    return this.authService.logout(body.refreshToken)
+  @ResponseMessage('Đăng xuất thành công')
+  async logout(@Body() body: LogoutReqDto) {
+    await this.authService.logout(body.refreshToken)
   }
 }
