@@ -1,4 +1,4 @@
-import { ConflictException, Injectable, UnauthorizedException, UnprocessableEntityException } from '@nestjs/common'
+import { ConflictException, Injectable, UnauthorizedException } from '@nestjs/common'
 import { AuthRepo } from './auth.repo'
 import { LoginReqType, RegisterReqType } from './auth.schema'
 import { HashingService } from 'src/shared/services/hashing.service'
@@ -52,11 +52,11 @@ export class AuthService {
     const { email, password } = data
     const user = await this.authRepo.findUniqueUser({ email })
     if (!user) {
-      throw new UnprocessableEntityException('Email không tồn tại')
+      throw new UnauthorizedException('Email hoặc mật khẩu không chính xác')
     }
     const isMatchedPassword = await this.hashingService.compare(password, user.password)
     if (!isMatchedPassword) {
-      throw new UnprocessableEntityException('Mật khẩu không chính xác')
+      throw new UnauthorizedException('Email hoặc mật khẩu không chính xác')
     }
     const tokens = await this.generateTokens(user.id)
     return tokens
@@ -70,6 +70,7 @@ export class AuthService {
         throw new UnauthorizedException('Refresh token không hợp lệ.')
       }
       const userId = refreshTokenInDb.userId
+      await this.authRepo.deleteRefreshToken(token)
       const tokens = await this.generateTokens(userId)
       return tokens
     } catch (error) {
@@ -82,8 +83,5 @@ export class AuthService {
 
   async logout(refreshToken: string) {
     await this.authRepo.deleteRefreshToken(refreshToken)
-    return {
-      message: 'Đăng xuất thành công',
-    }
   }
 }
